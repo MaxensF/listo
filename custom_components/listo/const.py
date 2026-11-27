@@ -4,7 +4,7 @@ DOMAIN = "listo"
 
 # Integration version — keep in sync with manifest.json. Exposed to the
 # app via the /list payload so Settings can show it.
-VERSION = "1.4.1"
+VERSION = "1.4.2"
 
 # Persistent storage (homeassistant.helpers.storage.Store)
 STORAGE_VERSION = 1
@@ -16,7 +16,7 @@ SIGNAL_UPDATED = f"{DOMAIN}_updated"
 # Config entry keys
 CONF_API_TOKEN = "api_token"
 
-# Header carrying the optional access code on /api/listo/api/* calls
+# Header carrying the mandatory access code on /api/listo/api/* calls
 API_TOKEN_HEADER = "X-Listo-Token"
 
 # Input limits

@@ -5,9 +5,9 @@ Two route families under /api/listo/:
 - app/<file>  : serves the bundled PWA (unauthenticated, like /local/)
 - api/*       : JSON API used by the app
 
-API views are unauthenticated (same model as HA's /local/ static files):
-anyone who can reach Home Assistant may call them. An optional access
-code (config flow) can gate them behind the X-Listo-Token header.
+API views require the access code generated during setup. The code can be
+passed in the X-Listo-Token header or as a ?token= query parameter
+(EventSource cannot send custom headers).
 """
 
 from __future__ import annotations
