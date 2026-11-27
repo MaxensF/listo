@@ -1,7 +1,11 @@
-"""Unit tests for recipe.py — JSON-LD walking and ingredient splitting
-(pure functions; no network involved)."""
+"""Unit tests for recipe.py — JSON-LD walking, ingredient splitting and
+the SSRF guard on recipe URLs (literal IPs only; no DNS or network)."""
 
-from listo.recipe import _split_ingredient, _walk_recipes
+import asyncio
+
+import pytest
+
+from listo.recipe import _assert_public_url, _split_ingredient, _walk_recipes
 
 
 def test_split_ingredient_qty_and_name():
@@ -33,3 +37,25 @@ def test_walk_recipes_finds_nested_recipe():
     assert len(hits) == 1
     assert hits[0]["name"] == "Tarte"
     assert list(_walk_recipes({"@type": "WebPage"})) == []
+
+
+def test_public_url_rejects_internal_hosts():
+    """Private, loopback and link-local targets are refused."""
+    for url in (
+        "http://127.0.0.1/x",
+        "http://192.168.1.1/x",
+        "http://10.0.0.5/x",
+        "http://172.16.0.1/x",
+        "http://169.254.169.254/latest/meta-data",
+        "http://[::1]/x",
+        "http://localhost/x",
+    ):
+        with pytest.raises(ValueError):
+            asyncio.run(_assert_public_url(url))
+
+
+def test_public_url_accepts_global_literal():
+    """A public literal IP passes; a hostless URL is invalid."""
+    asyncio.run(_assert_public_url("https://93.184.216.34/recipe"))
+    with pytest.raises(ValueError):
+        asyncio.run(_assert_public_url("http://"))

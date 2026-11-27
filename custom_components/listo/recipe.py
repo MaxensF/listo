@@ -8,10 +8,13 @@ user can freely edit before saving.
 
 from __future__ import annotations
 
+import asyncio
+import ipaddress
 import json
 import re
+import socket
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import aiohttp
 
@@ -19,6 +22,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 MAX_BYTES = 1_500_000
+MAX_REDIRECTS = 3
 TIMEOUT = aiohttp.ClientTimeout(total=12)
 
 _LD_JSON_RE = re.compile(
@@ -64,6 +68,58 @@ def _walk_recipes(node: Any):
             yield from _walk_recipes(v)
 
 
+async def _assert_public_url(url: str) -> None:
+    """Resolve the URL host and refuse private/loopback/link-local targets.
+
+    Every resolved address must be globally routable — a public name that
+    also maps to an internal IP would let the caller probe the network.
+    """
+    parsed = urlparse(url)
+    host = parsed.hostname
+    if not host:
+        raise ValueError("invalid url")
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    try:
+        infos = await asyncio.get_running_loop().getaddrinfo(
+            host, port, type=socket.SOCK_STREAM
+        )
+    except socket.gaierror as exc:
+        raise ValueError("fetch failed") from exc
+    if not infos or not all(
+        ipaddress.ip_address(info[4][0]).is_global for info in infos
+    ):
+        raise ValueError("blocked host")
+
+
+async def _fetch_page(session: aiohttp.ClientSession, url: str) -> str:
+    """GET a page, following redirects manually so each hop is re-checked."""
+    current = url
+    for _ in range(MAX_REDIRECTS + 1):
+        await _assert_public_url(current)
+        try:
+            async with session.get(
+                current,
+                timeout=TIMEOUT,
+                headers={"User-Agent": "Listo/1.0"},
+                allow_redirects=False,
+            ) as resp:
+                if 300 <= resp.status < 400:
+                    target = urljoin(current, resp.headers.get("Location", ""))
+                    if urlparse(target).scheme not in ("http", "https"):
+                        raise ValueError("fetch failed")
+                    current = target
+                    continue
+                if resp.status != 200:
+                    raise ValueError(f"http {resp.status}")
+                body = await resp.content.read(MAX_BYTES + 1)
+                if len(body) > MAX_BYTES:
+                    raise ValueError("page too large")
+                return body.decode(resp.charset or "utf-8", "replace")
+        except (aiohttp.ClientError, TimeoutError) as exc:
+            raise ValueError("fetch failed") from exc
+    raise ValueError("fetch failed")
+
+
 async def async_fetch_recipe(hass: HomeAssistant, url: str) -> dict[str, Any]:
     """Download a recipe page once and parse its JSON-LD Recipe data.
 
@@ -74,18 +130,7 @@ async def async_fetch_recipe(hass: HomeAssistant, url: str) -> dict[str, Any]:
     if urlparse(url).scheme not in ("http", "https"):
         raise ValueError("invalid url")
     session = async_get_clientsession(hass)
-    try:
-        async with session.get(
-            url, timeout=TIMEOUT, headers={"User-Agent": "Listo/1.0"}
-        ) as resp:
-            if resp.status != 200:
-                raise ValueError(f"http {resp.status}")
-            body = await resp.content.read(MAX_BYTES + 1)
-            if len(body) > MAX_BYTES:
-                raise ValueError("page too large")
-            html = body.decode(resp.charset or "utf-8", "replace")
-    except (aiohttp.ClientError, TimeoutError) as exc:
-        raise ValueError("fetch failed") from exc
+    html = await _fetch_page(session, url)
 
     for block in _LD_JSON_RE.findall(html):
         try:

@@ -435,6 +435,9 @@ class ListoRecipeView(HomeAssistantView):
 
     Body {"url": "https://…"} -> {"name", "ingredients": [{name, qty}],
     "source"}. The page is fetched once; the client decides what to save.
+    Hosts resolving to non-public addresses are refused, and every
+    redirect hop is re-checked — the view must never proxy internal
+    network targets.
     """
 
     url = "/api/listo/api/recipe"
