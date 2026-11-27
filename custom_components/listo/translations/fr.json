@@ -3,14 +3,22 @@
     "step": {
       "user": {
         "title": "Listo",
-        "description": "Crée la liste de courses partagée du foyer : app mobile hors-ligne, entité todo native et mini-API. Une seule instance par Home Assistant.\n\nLe code d'accès est optionnel : s'il est défini, l'app mobile devra l'envoyer à chaque requête.",
-        "data": {
-          "api_token": "Code d'accès API (optionnel)"
-        }
+        "description": "Crée la liste de courses partagée du foyer : app mobile hors-ligne, entité todo native et mini-API. Une seule instance par Home Assistant.\n\nUn code d'accès API est généré automatiquement — chaque appareil devra le saisir une fois. Retrouvez-le ensuite dans Paramètres → Listo → Configurer."
       }
     },
     "abort": {
       "single_instance_allowed": "L'intégration Listo est déjà configurée."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Code d'accès Listo",
+        "description": "Saisissez ce code dans l'app (⚙ → Code d'accès API) sur chaque appareil :\n\n`{token}`\n\nRégénérez-le s'il fuit — tous les appareils devront alors saisir le nouveau code.",
+        "data": {
+          "regenerate": "Générer un nouveau code d'accès"
+        }
+      }
     }
   }
 }

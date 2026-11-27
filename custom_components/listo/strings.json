@@ -3,14 +3,22 @@
     "step": {
       "user": {
         "title": "Listo",
-        "description": "Create the shared household grocery list: offline-first mobile app, native todo entity and mini-API. A single instance per Home Assistant.\n\nThe access code is optional: if set, the mobile app must send it with every request.",
-        "data": {
-          "api_token": "API access code (optional)"
-        }
+        "description": "Create the shared household grocery list: offline-first mobile app, native todo entity and mini-API. A single instance per Home Assistant.\n\nAn API access code is generated automatically — every device must enter it once. Find it later under Settings → Listo → Configure."
       }
     },
     "abort": {
       "single_instance_allowed": "The Listo integration is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Listo access code",
+        "description": "Enter this code in the app (⚙ → API access code) on each device:\n\n`{token}`\n\nRegenerate it if it ever leaks — all devices will then need the new code.",
+        "data": {
+          "regenerate": "Generate a new access code"
+        }
+      }
     }
   }
 }

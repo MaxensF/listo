@@ -164,11 +164,11 @@
     return oldQ + " + " + newQ;
   }
 
-  // Read the optional API access code.
+  // Read the API access code.
   function getToken() {
     try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; }
   }
-  // Store the optional API access code.
+  // Store the API access code.
   function setToken(v) {
     try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {}
   }

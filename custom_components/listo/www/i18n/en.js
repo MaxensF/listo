@@ -45,7 +45,7 @@ LISTO_I18N.en = {
   settingsTitle: "Settings",
   langLabel: "Language",
   tokenLabel: "API access code",
-  tokenHint: "Only required if a code is set in the integration.",
+  tokenHint: "Required on every device — find it in the integration options in Home Assistant.",
   haBaseLabel: "Home Assistant URL",
   haBaseHint: "Empty = same address as this page (browser). Required in the Android app.",
   save: "Save",

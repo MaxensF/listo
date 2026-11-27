@@ -45,7 +45,7 @@ LISTO_I18N.fr = {
   settingsTitle: "Réglages",
   langLabel: "Langue",
   tokenLabel: "Code d'accès API",
-  tokenHint: "Requis seulement si un code est défini dans l'intégration.",
+  tokenHint: "Requis sur chaque appareil — retrouvez-le dans les options de l'intégration dans Home Assistant.",
   haBaseLabel: "Adresse Home Assistant",
   haBaseHint: "Vide = même adresse que cette page (navigateur). Requis dans l'app Android.",
   save: "Enregistrer",

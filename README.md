@@ -31,8 +31,9 @@ the store, synced back when the connection returns. **EN/FR** interface.
   EAN/UPC/Code 128/QR codes, photo-scannable, export/import backup.
 - **"Shopping done" notification** on the Android app when the other person
   finishes the list.
-- **Mini JSON API** (`/api/listo/api/*`), optionally protected by an access
-  code set at install time.
+- **Mini JSON API** (`/api/listo/api/*`), protected by an access code
+  generated at install time (viewable and regenerable in the integration
+  options).
 - **No YAML**, no webhooks, no automations to create.
 
 ## Installation
@@ -43,7 +44,7 @@ the store, synced back when the connection returns. **EN/FR** interface.
    on the HA server (Studio Code Server, Samba, File Editor…).
 2. **Restart Home Assistant**.
 3. **Settings → Devices & services → + Add integration** → "Listo" → leave
-   the *access code* empty (or set one) → Submit.
+   → Submit (the *access code* is generated automatically).
 
 ### Option B — Marketplace (built into HA 2026.11+)
 
@@ -71,8 +72,8 @@ allowed in Tailscale split tunneling).
 **⚠️ Don't open it inside the Home Assistant app**: it closes the view as
 soon as connectivity drops. The app warns with a banner if that happens.
 
-**⚙ button**: pick the language and, if an access code is configured, enter
-it once (remembered on the device).
+**⚙ button**: pick the language and enter the access code once (remembered
+on the device — find it under *Settings → Listo → Configure* in HA).
 
 ### In the store (zero network needed)
 
@@ -103,7 +104,7 @@ it once (remembered on the device).
 | `/api/listo/api/recipe` | POST | `{"url":"…"}` | imports ingredients from a JSON-LD recipe page |
 | `/api/listo/api/events` | GET (SSE) | — | pushes `event: list` on every change → realtime sync between devices |
 
-If an access code is configured, all `/api/listo/api/*` routes require the
+All `/api/listo/api/*` routes require the
 `X-Listo-Token: <code>` header or the `?token=<code>` query param (used by
 the SSE stream — `EventSource` cannot send headers).
 
@@ -115,12 +116,12 @@ curl -X POST -H "Content-Type: application/json" \
 
 ## Security
 
-- Endpoints are **unauthenticated by default** (same model as `/local/`):
-  with VPN-only access, the surface stays on the LAN/VPN and the worst case
-  is someone editing your grocery list.
-- The **optional access code** (`X-Listo-Token` header) hardens the API if
-  HA becomes reachable another way. It is not HA authentication — just a
-  simple shared secret, good enough for a grocery list.
+- All `/api/listo/api/*` endpoints require the **access code**
+  (`X-Listo-Token` header, or `?token=` for the SSE stream). It is
+  generated automatically at setup — not HA authentication, just a shared
+  secret, good enough for a grocery list.
+- The code is shown in **Settings → Listo → Configure** and can be
+  regenerated there (devices then re-enter it).
 - Client side: names rendered via `textContent` (no HTML injection);
   files served through a whitelist (no path traversal); no HA token is
   ever exposed to the client.
@@ -134,7 +135,7 @@ custom_components/listo/
 ├── manifest.json          # HA metadata (domain: listo)
 ├── brand/                 # icon.png + icon@2x.png shown in the HA UI (2026.3+)
 ├── __init__.py            # setup: store, views, panel, platform
-├── config_flow.py         # UI-based setup + optional access code
+├── config_flow.py         # UI-based setup + generated access code
 ├── const.py               # domain, keys, file whitelist, limits
 ├── categories.py          # built-in aisles + item classification
 ├── data.py                # persisted list (helpers.storage.Store)

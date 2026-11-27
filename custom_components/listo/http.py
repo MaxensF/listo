@@ -43,14 +43,16 @@ def _data(hass: HomeAssistant) -> Any:
 
 
 def _authorized(request: web.Request) -> bool:
-    """Check the optional access code (no code configured -> always True).
+    """Check the mandatory access code.
 
     Accepted in the X-Listo-Token header or a ?token= query parameter
-    (EventSource cannot send custom headers).
+    (EventSource cannot send custom headers). No configured token -> deny:
+    the code is generated at setup, so its absence means the entry is not
+    fully loaded yet.
     """
     token = request.app["hass"].data.get(DOMAIN, {}).get("token")
     if not token:
-        return True
+        return False
     given = (
         request.headers.get(API_TOKEN_HEADER)
         or request.query.get("token")
@@ -64,7 +66,7 @@ def _authorized(request: web.Request) -> bool:
 
 
 def _check_auth(request: web.Request) -> None:
-    """Raise 403 when the optional access code is configured and wrong."""
+    """Raise 403 when the access code is missing or wrong."""
     if not _authorized(request):
         raise web.HTTPForbidden
 
