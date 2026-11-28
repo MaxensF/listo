@@ -6,6 +6,7 @@
 
 [![GH-downloads](https://img.shields.io/github/downloads/MaxensF/listo/total?style=flat-square)](https://github.com/MaxensF/listo/releases)
 [![Open your Home Assistant instance and open this repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MaxensF&repository=listo&category=integration)
+[![Download APK](https://img.shields.io/badge/Download-APK-brightgreen?logo=android&logoColor=white)](https://github.com/MaxensF/listo/releases/latest/download/listo.apk)
 
 A shared household grocery list, **100 % hosted on Home Assistant**, with an
 **offline-first** mobile app (PWA): readable and checkable with no network in
@@ -60,7 +61,7 @@ the same thing through HACS → ⋮ → *Custom repositories*.
 shows up as its own entry in Tailscale *split tunneling* — Chrome and other
 apps stay off the tunnel. The PWA is **bundled inside the APK**: the app
 always opens, even with no network at all, showing the last synced list.
-Build via the GitHub Actions workflow (artifact `listo-debug-apk`, nothing
+Download the latest APK from the releases, or build it via the GitHub Actions workflow (artifact `listo-debug-apk`, nothing
 to install locally) or Android Studio. The server URL is pre-filled from
 `res/values/strings.xml` (`ha_base`) and editable in-app
 (⚙ → *Home Assistant address*).

@@ -6,6 +6,7 @@
 
 [![GH-downloads](https://img.shields.io/github/downloads/MaxensF/listo/total?style=flat-square)](https://github.com/MaxensF/listo/releases)
 [![Open your Home Assistant instance and open this repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MaxensF&repository=listo&category=integration)
+[![Télécharger l'APK](https://img.shields.io/badge/Télécharger-APK-brightgreen?logo=android&logoColor=white)](https://github.com/MaxensF/listo/releases/latest/download/listo.apk)
 
 Liste de courses partagée du foyer, **100 % hébergée sur Home Assistant**,
 avec une app mobile **offline-first** (PWA) : consultable et cochable sans
@@ -65,7 +66,7 @@ Sur les versions plus anciennes de HA, même chose via HACS → ⋮ →
 native (WebView) qui apparaît comme app séparée dans le *split tunneling*
 de Tailscale — Chrome et les autres apps restent hors tunnel. Le PWA est
 **bundlé dans l'APK** : l'app s'ouvre toujours, même sans aucun réseau,
-et affiche la dernière liste téléchargée. Build via le workflow GitHub
+et affiche la dernière liste téléchargée. Téléchargez le dernier APK depuis les releases, ou build via le workflow GitHub
 Actions (artifact `listo-debug-apk`, rien à installer) ou Android Studio.
 L'URL du serveur est pré-remplie depuis `res/values/strings.xml`
 (`ha_base`) et modifiable dans l'app (⚙ → *Adresse Home Assistant*).
