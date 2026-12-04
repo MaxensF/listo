@@ -15,6 +15,8 @@ Chacun ajoute des articles depuis son téléphone. La liste reste synchronisée 
 
 **100 % gratuite et open source. Pas de publicité, pas d'abonnement, aucun achat.**
 
+**Téléchargez l'APK Android** depuis la [dernière release](https://github.com/MaxensF/listo/releases/latest).
+
 ## Fonctionnalités
 
 - **App mobile installable** (*Ajouter à l'écran d'accueil*) : checklist qui

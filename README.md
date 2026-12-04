@@ -15,6 +15,8 @@ Everyone adds items from their phone. The list stays in sync through your Home A
 
 **100 % free and open source. No ads, no subscription, no paywall.**
 
+**Download the Android APK** from the [latest release](https://github.com/MaxensF/listo/releases/latest).
+
 ## Features
 
 - **Installable mobile app** (*Add to home screen*): a checklist that works
