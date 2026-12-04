@@ -7,22 +7,25 @@
 [![GH-downloads](https://img.shields.io/github/downloads/MaxensF/listo/total?style=flat-square)](https://github.com/MaxensF/listo/releases)
 [![Open your Home Assistant instance and open this repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=MaxensF&repository=listo&category=integration)
 [![Download APK](https://img.shields.io/badge/Download-APK-brightgreen?logo=android&logoColor=white)](https://github.com/MaxensF/listo/releases/latest/download/listo.apk)
+[![Support me on Ko-fi](https://img.shields.io/badge/Support%20me%20on%20Ko--fi-F16061?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/maxensf)
 
-A shared household grocery list, **100 % hosted on Home Assistant**, with an
-**offline-first** mobile app (PWA): readable and checkable with no network in
-the store, synced back when the connection returns. **EN/FR** interface.
+**A shared grocery list for your household, running entirely inside Home Assistant.**
+
+Everyone adds items from their phone. The list stays in sync through your Home Assistant server. In the store with no signal, the app still works: it shows the last list and saves your changes, then syncs them as soon as the connection comes back. No cloud account, no subscription, no YAML to write. Install the integration once, copy the generated access code to each phone, and you're done. English / French interface.
+
+**100 % free and open source. No ads, no subscription, no paywall.**
 
 ## Features
 
 - **Installable mobile app** (*Add to home screen*): a checklist that works
-  with zero connectivity — offline additions are queued and pushed later.
+  with zero connectivity; offline additions are queued and pushed later.
 - **Native `todo.listo` entity**: the same list shows up in HA's todo card →
   items can be added from the dashboard, voice (Assist), or automations.
 - **Aisles & stores**: items are grouped by aisle; aisle order is defined
   per store and the list auto-sorts to match where you actually walk.
 - **Quantities & editing**: every item can carry a quantity ("x2",
   "500 g") and be renamed or re-aisled in place.
-- **Dishes & weekly menu**: a catalog of dishes with ingredients — adding a
+- **Dishes & weekly menu**: a catalog of dishes with ingredients; adding a
   dish to the week pushes its ingredients into the list. Recipes can be
   imported from JSON-LD pages, and the catalog can be exported/imported
   as JSON.
@@ -39,43 +42,47 @@ the store, synced back when the connection returns. **EN/FR** interface.
 
 ## Installation
 
-### Option A — manual copy (2 min)
+### Option A: manual copy (2 min)
 
 1. Copy `custom_components/listo/` into `/config/custom_components/listo/`
    on the HA server (Studio Code Server, Samba, File Editor…).
 2. **Restart Home Assistant**.
-3. **Settings → Devices & services → + Add integration** → "Listo" → leave
-   → Submit (the *access code* is generated automatically).
+3. **Settings → Devices & services → + Add integration** → "Listo" → Submit.
+   The *access code* is generated automatically; copy it from the
+   persistent notification or from **Settings → Listo → Configure**.
+4. Open the Listo app (sidebar panel or APK) and paste the access code.
 
-### Option B — Marketplace (built into HA 2026.11+)
+### Option B: HACS / Marketplace
 
+If your HA version has the built-in **Marketplace**:
 **Settings → Marketplace → Add from link** → paste this repo's GitHub URL
-→ install → restart → add the integration as above. On older HA versions,
-the same thing through HACS → ⋮ → *Custom repositories*.
+→ install → restart → add the integration as above.
+
+On older HA versions, use **HACS** → ⋮ → *Custom repositories* → paste
+the same URL.
 
 ## Usage
 
 ### On phones (the whole household)
 
-**Recommended — the dedicated APK** (`android/`): a native WebView app that
-shows up as its own app, so most VPN clients with *split tunneling* (e.g.
-Tailscale) can route only it through the VPN — Chrome and other apps stay
-off the tunnel. The PWA is **bundled inside the APK**: the app
-always opens, even with no network at all, showing the last synced list.
-Download the latest APK from the releases, or build it via the GitHub Actions workflow (artifact `listo-debug-apk`, nothing
-to install locally) or Android Studio. The server URL is pre-filled from
-`res/values/strings.xml` (`ha_base`) and editable in-app
-(⚙ → *Home Assistant address*).
+**Recommended: the dedicated APK** (`android/`): a native WebView app with
+its own package name. VPN clients that support *split tunneling* (e.g.
+Tailscale) can route only Listo through the VPN, so Chrome and other apps stay
+off the tunnel. The PWA is **bundled inside the APK**: the app always opens,
+even with no network at all, showing the last synced list.
+
+Download the latest APK from the [releases](https://github.com/MaxensF/listo/releases/latest), or build it yourself with the `Build Listo APK` GitHub Actions workflow (artifact `listo-debug-apk`) or Android Studio. The server URL is pre-filled from `res/values/strings.xml` (`ha_base`) and is editable in the app under ⚙ → *Home Assistant address*.
 
 **No-build alternative**: open `http://<ha>:8123/api/listo/app/index.html`
 in the browser → *Add to home screen* (the browser/WebAPK then needs to be
-allowed in your VPN client's split tunneling, e.g. Tailscale).
+included in your VPN client's split tunneling, e.g. Tailscale).
 
 **⚠️ Don't open it inside the Home Assistant app**: it closes the view as
 soon as connectivity drops. The app warns with a banner if that happens.
 
-**⚙ button**: pick the language and enter the access code once (remembered
-on the device — find it under *Settings → Listo → Configure* in HA).
+**First launch**: in the Listo app, tap ⚙, choose a language and paste the
+access code from *Settings → Listo → Configure* in HA. The code is saved
+on that device.
 
 ### In the store (zero network needed)
 
@@ -94,21 +101,21 @@ on the device — find it under *Settings → Listo → Configure* in HA).
 
 | Endpoint | Method | Body | Role |
 |---|---|---|---|
-| `/api/listo/app/<file>` | GET | — | serves the PWA (whitelist) |
-| `/api/listo/api/list` | GET | — | full state: items, aisles, stores, dishes, menu |
+| `/api/listo/app/<file>` | GET | - | serves the PWA (whitelist) |
+| `/api/listo/api/list` | GET | - | full state: items, aisles, stores, dishes, menu |
 | `/api/listo/api/add` | POST | `{"item":"Lait","qty":"x2"}` | adds an item |
 | `/api/listo/api/update` | POST | `{"ref":…,"name"…,"qty"…,"category"…}` | renames / sets quantity / (un)checks an item |
 | `/api/listo/api/done` | POST | `{"items":["Lait"]}` or `{"all":true}` | removes items |
-| `/api/listo/api/restore` | POST | — | undoes the last "shopping done" |
+| `/api/listo/api/restore` | POST | - | undoes the last "shopping done" |
 | `/api/listo/api/dishes` | POST | `{"name"…,"ingredients"…,"delete"…}` | dish catalog CRUD |
 | `/api/listo/api/menu` | POST | `{"name"…}` / `{"remove"…}` / `{"undo":…}` | weekly menu add/remove/check |
 | `/api/listo/api/categories` | POST | `{"add"…,"remove"…,"rename"…,"order"…,"store"…}` | aisles, colors and per-store order |
 | `/api/listo/api/recipe` | POST | `{"url":"…"}` | imports ingredients from a JSON-LD recipe page |
-| `/api/listo/api/events` | GET (SSE) | — | pushes `event: list` on every change → realtime sync between devices |
+| `/api/listo/api/events` | GET (SSE) | - | pushes `event: list` on every change → realtime sync between devices |
 
 All `/api/listo/api/*` routes require the
 `X-Listo-Token: <code>` header or the `?token=<code>` query param (used by
-the SSE stream — `EventSource` cannot send headers).
+the SSE stream, because `EventSource` cannot send headers).
 
 ```sh
 curl -X POST -H "Content-Type: application/json" \
@@ -120,14 +127,14 @@ curl -X POST -H "Content-Type: application/json" \
 
 - All `/api/listo/api/*` endpoints require the **access code**
   (`X-Listo-Token` header, or `?token=` for the SSE stream). It is
-  generated automatically at setup — not HA authentication, just a shared
+  generated automatically at setup; not HA authentication, just a shared
   secret, good enough for a grocery list.
 - The code is shown in **Settings → Listo → Configure** and can be
   regenerated there (devices then re-enter it).
 - Client side: names rendered via `textContent` (no HTML injection);
   files served through a whitelist (no path traversal); no HA token is
   ever exposed to the client.
-- Loyalty cards live in each device's `localStorage` only — they are never
+- Loyalty cards live in each device's `localStorage` only; they are never
   uploaded, synced, or logged.
 
 ## Repository layout
@@ -171,11 +178,11 @@ android/                     # dedicated WebView APK (VPN split tunneling)
   produces the `listo-debug-apk` artifact on every push touching `android/`
   or `custom_components/listo/www/`.
 - Set the server URL in `res/values/strings.xml` (`ha_base`, without a
-  path) — or keep it out of the repo entirely by setting a
+  path), or keep it out of the repo entirely by setting a
   `LISTO_HA_BASE` GitHub secret, which the CI patches in at build time.
   Editable afterwards in the app via ⚙ without rebuilding.
 - Signing: CI decodes a persistent keystore from `KEYSTORE_BASE64` so all
-  builds share one signature — APKs then install **over** previous ones
+  builds share one signature, so APKs then install **over** previous ones
   (settings and cards survive).
 - Once installed, the "Listo" app appears in your VPN client's **split
   tunneling** (e.g. Tailscale) → allow it alone; Chrome unaffected.
