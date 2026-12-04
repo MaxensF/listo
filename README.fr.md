@@ -64,7 +64,7 @@ Sur les versions plus anciennes de HA, même chose via HACS → ⋮ →
 
 **Option recommandée — l'APK dédié** (`android/`) : une app « Listo »
 native (WebView) qui apparaît comme app séparée dans le *split tunneling*
-de Tailscale — Chrome et les autres apps restent hors tunnel. Le PWA est
+de votre VPN (ex. Tailscale) — Chrome et les autres apps restent hors tunnel. Le PWA est
 **bundlé dans l'APK** : l'app s'ouvre toujours, même sans aucun réseau,
 et affiche la dernière liste téléchargée. Téléchargez le dernier APK depuis les releases, ou build via le workflow GitHub
 Actions (artifact `listo-debug-apk`, rien à installer) ou Android Studio.
@@ -73,7 +73,8 @@ L'URL du serveur est pré-remplie depuis `res/values/strings.xml`
 
 **Alternative sans build** : ouvrir `http://<ha>:8123/api/listo/app/index.html`
 dans le navigateur → *Ajouter à l'écran d'accueil* (nécessite alors que le
-navigateur — ou la WebAPK — soit autorisé dans le split tunneling Tailscale).
+navigateur — ou la WebAPK — soit autorisé dans le split tunneling de votre VPN,
+ex. Tailscale).
 
 **⚠️ Ne pas ouvrir via l'app Home Assistant** : elle ferme la vue dès que la
 connexion tombe. L'app le signale par un bandeau si ça arrive.
@@ -162,7 +163,7 @@ custom_components/listo/
     ├── manifest.webmanifest
     └── img/ + *.min.js    # icônes + libs code-barres/QR bundlées
 
-android/                     # APK WebView dédié (split tunneling Tailscale)
+android/                     # APK WebView dédié (split tunneling VPN)
 ├── app/src/main/java/com/listo/app/   # MainActivity, ListoJobService, PhotoProvider
 ├── app/src/main/res/        # icône, strings EN + values-fr (ha_base = URL du serveur)
 ├── app/build.gradle, build.gradle, settings.gradle
@@ -185,7 +186,7 @@ android/                     # APK WebView dédié (split tunneling Tailscale)
   s'installent **par-dessus** les précédents (réglages et cartes
   conservés).
 - Une fois installée, l'app « Listo » apparaît dans le **split tunneling**
-  de Tailscale → l'autoriser seule → Chrome non concerné.
+  de votre VPN (ex. Tailscale) → l'autoriser seule → Chrome non concerné.
 
 ## Régénérer les icônes
 

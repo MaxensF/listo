@@ -4,7 +4,7 @@
 
     <!-- Base URL of your Home Assistant instance (no path).
          Seeded into the app's Settings on first launch; editable later
-         inside the app. Tailscale example: http://100.x.y.z:8123 -->
+         inside the app. Example over a VPN: http://192.168.1.100:8123. -->
     <string name="ha_base">http://homeassistant.local:8123</string>
 
     <!-- "Shopping done" notification (posted by ListoJobService). -->

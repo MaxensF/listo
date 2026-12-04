@@ -34,8 +34,8 @@ import android.webkit.WebSettings;
  * localStorage, so the last downloaded list survives app restarts.
  *
  * Why a WebView app at all: it gives Listo its own package name
- * (com.listo.app), so Tailscale split-tunneling can route *this app
- * only* through the VPN — Chrome stays untouched.
+ * (com.listo.app), so a VPN client with split-tunneling support
+ * can route *this app only* through the VPN — Chrome stays untouched.
  *
  * On top of that, a JobScheduler task polls the HA API and raises a
  * system notification when someone else finishes the shopping run

@@ -58,8 +58,9 @@ the same thing through HACS → ⋮ → *Custom repositories*.
 ### On phones (the whole household)
 
 **Recommended — the dedicated APK** (`android/`): a native WebView app that
-shows up as its own entry in Tailscale *split tunneling* — Chrome and other
-apps stay off the tunnel. The PWA is **bundled inside the APK**: the app
+shows up as its own app, so most VPN clients with *split tunneling* (e.g.
+Tailscale) can route only it through the VPN — Chrome and other apps stay
+off the tunnel. The PWA is **bundled inside the APK**: the app
 always opens, even with no network at all, showing the last synced list.
 Download the latest APK from the releases, or build it via the GitHub Actions workflow (artifact `listo-debug-apk`, nothing
 to install locally) or Android Studio. The server URL is pre-filled from
@@ -68,7 +69,7 @@ to install locally) or Android Studio. The server URL is pre-filled from
 
 **No-build alternative**: open `http://<ha>:8123/api/listo/app/index.html`
 in the browser → *Add to home screen* (the browser/WebAPK then needs to be
-allowed in Tailscale split tunneling).
+allowed in your VPN client's split tunneling, e.g. Tailscale).
 
 **⚠️ Don't open it inside the Home Assistant app**: it closes the view as
 soon as connectivity drops. The app warns with a banner if that happens.
@@ -155,7 +156,7 @@ custom_components/listo/
     ├── manifest.webmanifest
     └── img/ + *.min.js    # icons + bundled barcode/QR libraries
 
-android/                     # dedicated WebView APK (Tailscale split tunneling)
+android/                     # dedicated WebView APK (VPN split tunneling)
 ├── app/src/main/java/com/listo/app/   # MainActivity, ListoJobService, PhotoProvider
 ├── app/src/main/res/        # icon, strings EN + values-fr (ha_base = server URL)
 ├── app/build.gradle, build.gradle, settings.gradle
@@ -176,8 +177,8 @@ android/                     # dedicated WebView APK (Tailscale split tunneling)
 - Signing: CI decodes a persistent keystore from `KEYSTORE_BASE64` so all
   builds share one signature — APKs then install **over** previous ones
   (settings and cards survive).
-- Once installed, the "Listo" app appears in Tailscale **split tunneling**
-  → allow it alone; Chrome unaffected.
+- Once installed, the "Listo" app appears in your VPN client's **split
+  tunneling** (e.g. Tailscale) → allow it alone; Chrome unaffected.
 
 ## Regenerating icons
 

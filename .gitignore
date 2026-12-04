@@ -14,7 +14,7 @@ android/local.properties
 Thumbs.db
 .DS_Store
 
-# Local-only helpers — contain personal LAN/Tailscale addresses
+# Local-only helpers — contain personal LAN/VPN addresses
 deploy_ha.ps1
 check_share.py
 test_mkdir.*

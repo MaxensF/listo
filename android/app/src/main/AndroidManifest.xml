@@ -18,9 +18,9 @@
     </queries>
 
     <!--
-      usesCleartextTraffic: required because Home Assistant is served over
-      plain HTTP on the Tailscale/LAN IP (100.x / 192.168.x).
-      Safe here: traffic never leaves the private tailnet.
+      usesCleartextTraffic: required because Home Assistant is often served
+      over plain HTTP on the LAN or a VPN IP (e.g. 192.168.x).
+      Safe here: traffic never leaves the private network.
     -->
     <application
         android:label="@string/app_name"
