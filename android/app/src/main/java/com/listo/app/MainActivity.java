@@ -204,13 +204,17 @@ public class MainActivity extends Activity {
     // setPersisted + RECEIVE_BOOT_COMPLETED keep it alive across reboots;
     // scheduling an identical JobInfo is a no-op, so this is idempotent.
     private void scheduleDoneCheck() {
-        JobScheduler js = getSystemService(JobScheduler.class);
-        js.schedule(new JobInfo.Builder(JOB_ID,
-                new ComponentName(this, ListoJobService.class))
-                .setPeriodic(15 * 60 * 1000)
-                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                .setPersisted(true)
-                .build());
+        try {
+            JobScheduler js = getSystemService(JobScheduler.class);
+            js.schedule(new JobInfo.Builder(JOB_ID,
+                    new ComponentName(this, ListoJobService.class))
+                    .setPeriodic(15 * 60 * 1000)
+                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                    .setPersisted(true)
+                    .build());
+        } catch (RuntimeException ignored) {
+            // Notifications are a bonus: never let scheduling kill the app.
+        }
     }
 
     // Android 13+ needs a runtime grant, else the notification is dropped

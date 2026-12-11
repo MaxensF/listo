@@ -2,6 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Required by recent Android versions for any JobScheduler job with
+         a network constraint; without it scheduling throws and the app
+         crashes at launch. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Android 13+ runtime permission for the "shopping done" alert. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Needed by JobScheduler's setPersisted so the done-check survives
