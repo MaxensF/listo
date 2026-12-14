@@ -81,10 +81,12 @@ li.donehdr .minibtn { text-transform: none; letter-spacing: normal; font-size: 1
 }
 .note { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
 /* Quantity as an inline pill on the name line — scannable without
-   costing a second row of height per item. */
+   costing a second row of height per item. The pill takes the aisle's
+   color (--qbg/--qfg, set per item in app.js) so it doubles as a color
+   cue; items without an aisle fall back to the accent. */
 .qtychip {
-  display: inline-block; font-size: 12px; font-weight: 400;
-  color: var(--muted); background: var(--card2);
+  display: inline-block; font-size: 12px; font-weight: 600;
+  color: var(--qfg, #fff); background: var(--qbg, var(--accent));
   border-radius: 7px; padding: 1px 7px; margin-left: 8px;
   vertical-align: 1px;
 }

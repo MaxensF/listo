@@ -626,6 +626,10 @@
       box.style.setProperty("--rc", rc[0]);
       box.style.setProperty("--rct", rc[1]);
       if (rc[2]) box.style.setProperty("--ckf", "invert(1)");
+      // The qty pill borrows the aisle color: same cue as the checkbox
+      // ring, one more place to spot it while scanning the list.
+      li.style.setProperty("--qbg", rc[0]);
+      li.style.setProperty("--qfg", rc[2] ? "#1a1a1a" : "#fff");
     }
     setCheck(box, checked);
     var nm = document.createElement("span");
