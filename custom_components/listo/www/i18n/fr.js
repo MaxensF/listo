@@ -103,7 +103,7 @@ LISTO_I18N.fr = {
   haWarnTitle: "Vous êtes dans l'app Home Assistant.",
   haWarnBody: "Sans réseau/VPN, HA fermera cette page. Ouvrez plutôt <b>ce lien dans votre navigateur</b> puis « Ajouter à l'écran d'accueil » : la liste fonctionnera hors-ligne.",
   updateTitle: "Mise à jour disponible (v%s)",
-  updateLink: "Voir la nouvelle version ↗",
+  updateLink: "Télécharger l'APK",
   clearCooked: "Retirer les plats cuisinés",
   storeLabel: "Magasin",
   newStorePlaceholder: "Nouveau magasin…",

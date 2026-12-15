@@ -103,7 +103,7 @@ LISTO_I18N.en = {
   haWarnTitle: "You are inside the Home Assistant app.",
   haWarnBody: "If the network/VPN drops, HA will close this page. Open <b>this link in your browser</b> instead, then “Add to Home Screen”: the list will work offline.",
   updateTitle: "Update available (v%s)",
-  updateLink: "See the new version ↗",
+  updateLink: "Download the APK",
   clearCooked: "Remove cooked meals",
   storeLabel: "Store",
   newStorePlaceholder: "New store…",
